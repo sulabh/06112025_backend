@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Posts</title>
+</head>
+<body>
+    <h1>Blog Posts</h1>
+    <a href="/admin/">Admin Panel</a>
+    <ul>
+        {% for blog in blogs %}
+        <li>
+            {% if blog.thumbnail_url %}
+            <img src="{{ blog.thumbnail_url }}" alt="Thumbnail" style="max-width: 200px;">
+            {% endif %}
+            <h2 style="color: {{ blog.post_color }};">{{ blog.title }}</h2>
+            {% if blog.short_description %}
+            <p><em>{{ blog.short_description }}</em></p>
+            {% endif %}
+            <p>{{ blog.created_at }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
